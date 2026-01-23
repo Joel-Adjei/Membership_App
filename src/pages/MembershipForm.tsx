@@ -1,9 +1,9 @@
 import { useFormik } from "formik";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import FormikInput from "@/components/ui/custom/FormikInput";
 import { membershipFormValidation } from "@/lib/validation";
-import { Mail, UserCircle } from "lucide-react";
+import { House, Mail, UserCircle } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 
 const MembershipForm = () => {
   const formik = useFormik({
@@ -91,14 +91,19 @@ const MembershipForm = () => {
                 </div>
 
                 <div>
+                  <Switch id="isResident" checked={formik.values.isResident} onCheckedChange={(checked) => formik.setFieldValue("isResident", checked)} />
+                  <span className="ml-2">Resident</span>
+                </div>
+
+                {formik.values.isResident && <div>
                   <FormikInput
-                    labelIcon={<Mail />}
-                    label="Programme"
+                    labelIcon={<House />}
+                    label="Hall"
                     formik={formik}
-                    name="programme"
+                    name="hall"
                     placeholder=""
                   />
-                </div>
+                </div>}
 
                 <div></div>
               </div>
