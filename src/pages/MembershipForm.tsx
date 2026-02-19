@@ -9,17 +9,21 @@ const MembershipForm = () => {
   const formik = useFormik({
     initialValues: {
       name: "",
-      hall: "",
       contact: "",
       guardian_contact: "",
+      date_of_birth: "",
       email: "",
-      isResident: false,
+      image: "",
+      student_status: "",
       level: "",
       programme: "",
+      isResident: false,
+      hall: "",
+      location: "",
+      room_number: "",
+      church_status: "",
       department: "",
       guild: "",
-      room_number: "",
-      location: "",
     },
     validationSchema: membershipFormValidation,
     onSubmit: (values) => console.log(values),
@@ -34,19 +38,11 @@ const MembershipForm = () => {
               <div className="absolute aspect-auto h-px w-full bg-gray-400 z-0" />
             </div>
             <div>
-              <FormikInput
-                labelIcon={<UserCircle />}
-                label="Full Name"
-                formik={formik}
-                name="name"
-                placeholder="Fullname"
-              />
+              <FormikInput formik={formik} name="name" placeholder="Fullname" />
             </div>
 
             <div>
               <FormikInput
-                labelIcon={<Mail />}
-                label="Email"
                 formik={formik}
                 name="email"
                 placeholder="eg. example@email.com"
@@ -55,8 +51,6 @@ const MembershipForm = () => {
 
             <div>
               <FormikInput
-                labelIcon={<Mail />}
-                label="Contact"
                 formik={formik}
                 name="contact"
                 placeholder="eg. 020 000 0000"
@@ -65,8 +59,6 @@ const MembershipForm = () => {
 
             <div>
               <FormikInput
-                labelIcon={<Mail />}
-                label="Guardian Contact"
                 formik={formik}
                 name="guardian_contact"
                 placeholder="eg. 020 000 0000"
@@ -82,8 +74,6 @@ const MembershipForm = () => {
               <div>
                 <div>
                   <FormikInput
-                    labelIcon={<Mail />}
-                    label="Programme"
                     formik={formik}
                     name="programme"
                     placeholder=""
@@ -91,19 +81,21 @@ const MembershipForm = () => {
                 </div>
 
                 <div>
-                  <Switch id="isResident" checked={formik.values.isResident} onCheckedChange={(checked) => formik.setFieldValue("isResident", checked)} />
+                  <Switch
+                    id="isResident"
+                    checked={formik.values.isResident}
+                    onCheckedChange={(checked) =>
+                      formik.setFieldValue("isResident", checked)
+                    }
+                  />
                   <span className="ml-2">Resident</span>
                 </div>
 
-                {formik.values.isResident && <div>
-                  <FormikInput
-                    labelIcon={<House />}
-                    label="Hall"
-                    formik={formik}
-                    name="hall"
-                    placeholder=""
-                  />
-                </div>}
+                {formik.values.isResident && (
+                  <div>
+                    <FormikInput formik={formik} name="hall" placeholder="" />
+                  </div>
+                )}
 
                 <div></div>
               </div>
